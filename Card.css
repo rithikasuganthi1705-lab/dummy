@@ -1,0 +1,286 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Main Card */
+.card-continer {
+    width: 310px;
+    min-height: 470px;
+    background: linear-gradient(145deg, #ffffff, #f7f4ff);
+    border: 1px solid rgba(139, 108, 255, 0.2);
+    border-radius: 22px;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(35, 20, 70, 0.10);
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+
+    animation: cardAppear 0.8s ease both;
+}
+
+/* Glossy Shine Effect */
+.card-continer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.75),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.8s ease;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.card-continer:hover::before {
+    left: 150%;
+}
+
+/* Card Hover Effect */
+.card-continer:hover {
+    transform: translateY(-12px) scale(1.02);
+
+    border-color: #8b6cff;
+
+    box-shadow:
+        0 20px 40px rgba(70, 40, 140, 0.18),
+        0 0 20px rgba(139, 108, 255, 0.2);
+}
+
+
+/* Product Image Section */
+.card-img {
+    width: 100%;
+    height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    overflow: hidden;
+    padding: 10px;
+}
+
+/* Complete Dress Image */
+.card-img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+/* Image Hover */
+.card-continer:hover .card-img img {
+    transform: scale(1.05);
+}
+
+/* Product Content */
+.card-content {
+    padding: 18px 20px 22px;
+    text-align: left;
+}
+
+/* Product Name */
+.card-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #17132d;
+
+    margin: 0 0 8px;
+
+    transition: color 0.3s ease;
+}
+
+.card-continer:hover .card-name {
+    color: #7952db;
+}
+
+/* Product Description */
+.card-description {
+    font-size: 12px;
+    font-weight: 400;
+    color: #777386;
+
+    line-height: 1.7;
+    margin: 0 0 12px;
+}
+
+/* Product Price */
+.card-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #29164f;
+
+    margin: 10px 0;
+    letter-spacing: 0.3px;
+}
+
+/* Product Rating */
+.card-rating {
+    display: inline-block;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #d99400;
+
+    background: linear-gradient(135deg, #fff5d6, #ffedb5);
+
+    padding: 6px 13px;
+    border-radius: 20px;
+    margin: 5px 0 15px;
+}
+
+/* Add To Cart Button */
+.card-btn {
+    width: 100%;
+    padding: 12px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #8b6cff, #6036c9);
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(105, 65, 210, 0.25);
+
+    transition: all 0.35s ease;
+}
+
+/* Button Hover */
+.card-btn:hover {
+    background: linear-gradient(135deg, #a48aff, #7044e0);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(105, 65, 210, 0.4),
+        0 0 12px rgba(139, 108, 255, 0.25);
+}
+
+/* Button Click */
+.card-btn:active {
+    transform: scale(0.96);
+}
+
+/* Card Entrance Animation */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .card-continer {
+        width: 100%;
+        max-width: 310px;
+    }
+
+    .card-img {
+        height: 210px;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+}
+
+/* Quantity Counter Section */
+.count-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin: 15px 0;
+    padding: 8px;
+
+    background: linear-gradient(135deg, #f4efff, #ffffff);
+    border: 1px solid rgba(139, 108, 255, 0.25);
+    border-radius: 12px;
+
+    width: fit-content;
+}
+
+/* Decrement and Increment Buttons */
+.dec,
+.inc {
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #8b6cff, #6036c9);
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(105, 65, 210, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.dec:hover,
+.inc:hover {
+    background: linear-gradient(135deg, #a48aff, #7044e0);
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(105, 65, 210, 0.3);
+}
+
+/* Button Active */
+.dec:active,
+.inc:active {
+    transform: scale(0.92);
+}
+
+/* Count Display */
+.initial-count {
+    min-width: 25px;
+
+    text-align: center;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #29164f;
+}
