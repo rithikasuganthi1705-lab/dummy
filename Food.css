@@ -1,0 +1,220 @@
+
+/* Food Card */
+
+.food-card {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #f0eeee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.35s ease;
+    animation: cardAppear 0.7s ease both;
+}
+
+.food-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Image */
+
+.image-container {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+
+.food-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-image {
+    transform: scale(1.09);
+}
+
+.food-offer {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #fc8019;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Content */
+
+.food-content {
+    padding: 20px;
+}
+
+.category-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.category {
+    background: #fff1e5;
+    color: #fc8019;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rating {
+    color: #228b22;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.food-content h2 {
+    font-size: 19px;
+    color: #282c3f;
+    margin-bottom: 9px;
+}
+
+.food-price {
+    color: #282c3f;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* Quantity */
+
+.quantity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 15px;
+}
+
+.quantity button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #fc8019;
+    border-radius: 8px;
+    background: white;
+    color: #fc8019;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.quantity button:hover:not(:disabled) {
+    background: #fc8019;
+    color: white;
+    transform: scale(1.12);
+}
+
+.quantity button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.quantity span {
+    font-size: 17px;
+    font-weight: 700;
+    min-width: 15px;
+    text-align: center;
+}
+
+/* Add to Cart */
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: #fc8019;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover:not(:disabled) {
+    background: #e76b08;
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(252, 128, 25, 0.3);
+}
+
+.add-btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Bill */
+
+.bill {
+    background: #fff8f0;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 16px;
+    border: 1px dashed #fc8019;
+}
+
+.bill p {
+    font-size: 13px;
+    margin-bottom: 7px;
+    color: #666;
+}
+
+.bill h4 {
+    font-size: 15px;
+    color: #228b22;
+    margin-top: 8px;
+}
+
+/* Offers */
+
+.discount-message {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fc8019;
+    text-align: center;
+}
+
+.delivery-message {
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #168b53;
+    text-align: center;
+}
+
+.cart-message {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fc8019;
+}
+
+/* Card Animation */
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
