@@ -1,20 +1,89 @@
-import React from 'react'
 
+import { useState } from 'react'
 import "./Product.css"
 
-function Product() {
-  return (
-    <div className='product-card'>
-      <img className='product-img' src="https://i.pinimg.com/736x/29/e9/53/29e953d788bda6dd4a629b836280320b.jpg" alt="gucci heels" />
-      <h2 className='product-name'>Luxury Gucci Heels </h2>
-      <h4 className='product-price'>₹35,799</h4>
-      <p className='product-descripion'>Elegance never goes out of style! 🥀✨ These stunning black patent Gucci-inspired heels with golden detailing bring the perfect touch of luxury, sophistication, and timeless fashion.
-        Perfect for anyone who loves classy designer accessories, luxury aesthetics, and Pinterest-worthy fashion inspiration.
-        A little luxury, a lot of elegance! 🖤
-        Save this for your dream fashion collection! 👠🎀</p>
-      <h3 className='product-rating'>⭐⭐⭐⭐⭐</h3>
-    </div>
-  )
+function ProductCard({ product }) {
+
+    const [inStock, setInStock] = useState(product.available)
+
+    return (
+        <div className="product-card">
+
+            <div className="product-image">
+                <span>{product.icon}</span>
+            </div>
+
+            <div className="product-details">
+
+                <span className="product-category">
+                    {product.category}
+                </span>
+
+                <h2>{product.name}</h2>
+
+                <p className="product-description">
+                    {product.description}
+                </p>
+
+                <h3 className="product-price">
+                    ₹{product.price}
+                </h3>
+
+                <div className="product-status">
+                    {inStock ? (
+                        <span className="in-stock">
+                            ✓ In Stock
+                        </span>
+                    ) : (
+                        <span className="out-stock">
+                            ✕ Out of Stock
+                        </span>
+                    )}
+                </div>
+
+                <div className="delivery-info">
+                    {product.price > 500 && (
+                        <span>🚚 Free Delivery Available</span>
+                    )}
+                </div>
+
+                <button
+                    className="product-btn"
+                    onClick={() => setInStock(!inStock)}
+                >
+                    Change Availability
+                </button>
+
+            </div>
+
+        </div>
+    )
+}
+
+function Product({ products }) {
+
+    return (
+        <section className="product-section">
+
+            <div className="section-heading">
+                <span>OUR COLLECTION</span>
+                <h1>Product Availability</h1>
+                <p>Explore our products and check their availability.</p>
+            </div>
+
+            <div className="product-grid">
+
+                {products.map((item) => (
+                    <ProductCard
+                        key={item.id}
+                        product={item}
+                    />
+                ))}
+
+            </div>
+
+        </section>
+    )
 }
 
 export default Product

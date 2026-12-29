@@ -1,51 +1,69 @@
-import  { useState } from 'react'
-import "./Empoyee.css"
 
-function Employee() {
-    const[name,setName] = useState("");
-    const[email,setEmail] = useState("");
-    const[mobile,setMobile] = useState("");
-    const[qualification,setQualification] = useState("");
-    const[experience,setExperience] = useState("");
-    const[skill,setSkill] = useState("");
-    
+import { useState } from 'react'
+import "./Employee.css"
 
-    function apply(e)
-    {
-         e.preventDefault();
-        if(email === "rithika@gmail.com")
-        {
-            alert("Applied Successfull!! "+email);
-        }
-        else
-        {
-            alert("Invalid Application");
-        }
-    }
-  return (
-    <>
-    <div className='form-container'>
-        <form className='applicatin-form' onSubmit={apply}>
-            <h1 className='title-form'>APPLICATION FORM</h1>
-            <h3 className='subtitle-form'>PLEASE REGISTER TO LOGIN</h3>
-            <label>NAME</label>
-            <input type="text" placeholder='Please enter your name' required value={name} onChange={(e)=>setName(e.target.value)}/>
-            <label>EMAIL</label>
-            <input type="email" placeholder='Please enter your email' required value={email} onChange={(e)=>setEmail(e.target.value)}/>
-            <label>MOBILE NO</label>
-            <input type="text" placeholder='Please enter your number' required value={mobile} onChange={(e)=>setMobile(e.target.value)}/>
-            <label>QUALIFICATION</label>
-            <input type="text" placeholder='Please enter your qualification' required value={qualification} onChange={(e)=>setQualification(e.target.value)}/>
-            <label>SKILL</label>
-            <input type="text" placeholder='Please enter your skill' required value={skill} onChange={(e)=>setSkill(e.target.value)}/>
-            <label>EXPERIENCE</label>
-            <input type="text" placeholder='Please enter your experience' required value={experience} onChange={(e)=>setExperience(e.target.value)}/>
-            <button type='submit'>APPLY NOW</button>
-        </form>
+function EmployeeCard({ employee }) {
 
-    </div>
-    </>
-  )
+    const [isActive, setIsActive] = useState(employee.active)
+
+    return (
+        <div className="employee-card">
+
+            <div className="employee-avatar">
+                {employee.name.charAt(0)}
+            </div>
+
+            <h2>{employee.name}</h2>
+
+            <p className="employee-id">EMP ID: {employee.id}</p>
+
+            <div className="employee-info">
+                <p><strong>Email:</strong> {employee.email}</p>
+                <p><strong>Role:</strong> {employee.role}</p>
+                <p><strong>Department:</strong> {employee.department}</p>
+            </div>
+
+            <div className="employee-status">
+                <span className={isActive ? "active" : "inactive"}>
+                    {isActive ? "● Active" : "● Inactive"}
+                </span>
+            </div>
+
+            <button
+                className="employee-btn"
+                onClick={() => setIsActive(!isActive)}
+            >
+                {isActive ? "Deactivate" : "Activate"}
+            </button>
+
+        </div>
+    )
+}
+
+function Employee({ employees }) {
+
+    return (
+        <section className="employee-section">
+
+            <div className="section-heading">
+                <span>OUR TEAM</span>
+                <h1>Employee Management</h1>
+                <p>Manage your team members and their work status.</p>
+            </div>
+
+            <div className="employee-grid">
+
+                {employees.map((emp) => (
+                    <EmployeeCard
+                        key={emp.id}
+                        employee={emp}
+                    />
+                ))}
+
+            </div>
+
+        </section>
+    )
 }
 
 export default Employee

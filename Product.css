@@ -1,93 +1,171 @@
-/* Product Card - Luxury Glassmorphism */
 
-.product-card {
-    width: 350px;
-    margin: 40px auto;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-    text-align: center;
-    overflow: hidden;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+.product-section {
+    padding: 55px 7%;
+    background: linear-gradient(135deg, #fdf5f1, #fff0f5);
     font-family: 'Poppins', sans-serif;
 }
 
-/* Hover Effect */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+
+    border: 1px solid #f2e5e9;
+
+    box-shadow: 0 8px 25px rgba(117, 65, 87, 0.08);
+
+    transition: all 0.4s ease;
+
+    animation: productAppear 0.8s ease both;
+}
 
 .product-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.2);
+    transform: translateY(-12px);
+    box-shadow: 0 18px 40px rgba(117, 65, 87, 0.16);
+    border-color: #e7bfd0;
 }
 
-/* Product Image */
+.product-image {
+    height: 175px;
 
-.product-img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 18px;
-    transition: transform 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #f8dfe9, #eee2ff);
+
+    overflow: hidden;
 }
 
-.product-card:hover .product-img {
-    transform: scale(1.03);
+.product-image span {
+    font-size: 75px;
+    transition: transform 0.5s ease;
 }
 
-/* Product Name */
+.product-card:hover .product-image span {
+    transform: scale(1.25) rotate(-8deg);
+}
 
-.product-name {
-    font-size: 23px;
+.product-details {
+    padding: 22px;
+}
+
+.product-category {
+    color: #b36b91;
+    font-size: 10px;
     font-weight: 700;
-    color: #171717;
-    margin: 20px 0 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-/* Product Price */
-
-.product-price {
-    font-size: 22px;
-    font-weight: 700;
-    color: #a67c32;
+.product-details h2 {
+    font-size: 19px;
+    color: #39263b;
     margin: 10px 0;
 }
 
-/* Product Description */
-
-.product-descripion {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #555;
-    text-align: left;
-    margin: 15px 0;
+.product-description {
+    font-size: 11px;
+    color: #998e9b;
+    line-height: 1.7;
+    min-height: 38px;
 }
 
-/* Product Rating */
-
-.product-rating {
-    font-size: 20px;
-    letter-spacing: 4px;
-    margin: 18px 0 5px;
-    color: #e6a700;
+.product-price {
+    color: #8d4d83;
+    font-size: 23px;
+    margin: 17px 0;
 }
 
-/* Responsive Design */
+.product-status {
+    margin-bottom: 13px;
+}
 
-@media (max-width: 480px) {
-    .product-card {
-        width: 85%;
-        padding: 15px;
+.product-status span {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.in-stock {
+    background: #e1f8eb;
+    color: #15975b;
+}
+
+.out-stock {
+    background: #ffe5e8;
+    color: #d64d60;
+}
+
+.delivery-info {
+    min-height: 28px;
+    margin-bottom: 12px;
+}
+
+.delivery-info span {
+    color: #27966b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.product-btn {
+    width: 100%;
+    padding: 12px;
+
+    background: linear-gradient(135deg, #b35e8b, #dc91b2);
+
+    border: none;
+    border-radius: 10px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.product-btn:hover {
+    background: linear-gradient(135deg, #91436f, #bf6b98);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #c879a744;
+}
+
+.product-btn:active {
+    transform: scale(0.96);
+}
+
+@keyframes productAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
     }
 
-    .product-img {
-        height: 240px;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
+}
 
-    .product-name {
-        font-size: 20px;
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .product-grid {
+        grid-template-columns: 1fr;
     }
 }
