@@ -1,89 +1,30 @@
 
-import { useState } from 'react'
-import "./Product.css"
+import React from 'react'
+import './Product.css'
 
-function ProductCard({ product }) {
+function Product({ item }) {
 
-    const [inStock, setInStock] = useState(product.available)
+  return (
 
-    return (
-        <div className="product-card">
+    <div className="product">
 
-            <div className="product-image">
-                <span>{product.icon}</span>
-            </div>
+      <img src={item.thumbnail} alt={item.title} />
 
-            <div className="product-details">
+      <h3>{item.title}</h3>
 
-                <span className="product-category">
-                    {product.category}
-                </span>
+      <p className="price">${item.price}</p>
 
-                <h2>{product.name}</h2>
+      <p>⭐ {item.rating} / 5</p>
 
-                <p className="product-description">
-                    {product.description}
-                </p>
+      <button
+        onClick={() => alert(item.title + " added to Cart 🛒")}
+      >
+        Add to Cart
+      </button>
 
-                <h3 className="product-price">
-                    ₹{product.price}
-                </h3>
+    </div>
 
-                <div className="product-status">
-                    {inStock ? (
-                        <span className="in-stock">
-                            ✓ In Stock
-                        </span>
-                    ) : (
-                        <span className="out-stock">
-                            ✕ Out of Stock
-                        </span>
-                    )}
-                </div>
-
-                <div className="delivery-info">
-                    {product.price > 500 && (
-                        <span>🚚 Free Delivery Available</span>
-                    )}
-                </div>
-
-                <button
-                    className="product-btn"
-                    onClick={() => setInStock(!inStock)}
-                >
-                    Change Availability
-                </button>
-
-            </div>
-
-        </div>
-    )
-}
-
-function Product({ products }) {
-
-    return (
-        <section className="product-section">
-
-            <div className="section-heading">
-                <span>OUR COLLECTION</span>
-                <h1>Product Availability</h1>
-                <p>Explore our products and check their availability.</p>
-            </div>
-
-            <div className="product-grid">
-
-                {products.map((item) => (
-                    <ProductCard
-                        key={item.id}
-                        product={item}
-                    />
-                ))}
-
-            </div>
-
-        </section>
-    )
+  )
 }
 
 export default Product
